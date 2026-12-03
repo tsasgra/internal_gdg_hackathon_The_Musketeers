@@ -592,9 +592,4 @@ window.FG = window.FG || {};
       },
     });
   };
-
-  // ---------- Cài lên màn hình chính, mở được khi mất mạng (sw.js) ----------
-  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-  }
 })(window.FG);

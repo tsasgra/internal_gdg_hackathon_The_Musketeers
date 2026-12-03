@@ -728,7 +728,7 @@ window.FG = window.FG || {};
     },
   };
 
-  // ---------- Dữ liệu demo (khớp mock/dashboard.json) ----------
+  // ---------- Dữ liệu demo (kịch bản thuyết trình, xem FG.seed.DEMO) ----------
   const firstDueFromDay = (dueDay, paid) => FG.cashflow.firstDueFromDay(dueDay, paid);
 
   FG.seed = {
@@ -783,7 +783,7 @@ window.FG = window.FG || {};
       return out;
     },
 
-    // Ghi toàn bộ dữ liệu demo theo mock/dashboard.json (nhúng sẵn ở đây để chạy được cả khi mở file trực tiếp)
+    // Ghi toàn bộ dữ liệu demo theo FG.seed.DEMO (nhúng trong code để chạy được cả khi mở file trực tiếp)
     applyDemo() {
       const D = FG.seed.DEMO;
       const debts = D.debts.map((d, i) => ({ id: 'demo-d' + i, platform: d.platform, item: d.item, amount: d.amount, count: d.count, paid: d.paid, firstDue: firstDueFromDay(d.dueDay, d.paid), source: 'ai' }));
@@ -839,7 +839,9 @@ window.FG = window.FG || {};
       FG.seed.ensureDemo();
     },
 
-    // Bản sao của mock/dashboard.json
+    // Ngày tính tương đối so với hôm nay: dueDay = ngày đến hạn hàng tháng, paid = số kỳ đã trả,
+    // hoursAgo = tạo cách đây bao nhiêu giờ. balances = số dư cuối cùng của từng tài khoản
+    // (giao dịch 90 ngày qua được sinh tự động cho khớp).
     DEMO: {
       profile: {
         income: 4000000,
