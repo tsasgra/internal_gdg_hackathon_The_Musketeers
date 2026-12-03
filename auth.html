@@ -3,6 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ghi thu chi trong vài giây và xem trước số dư 30 ngày tới, để biết ngày nào tiền xuống thấp nhất.">
+  <meta name="theme-color" content="#090E1B">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FinGuard">
+  <meta property="og:title" content="FinGuard: biết trước ngày nào tiền xuống thấp nhất">
+  <meta property="og:description" content="Ghi thu chi trong vài giây và xem trước số dư 30 ngày tới, để biết ngày nào tiền xuống thấp nhất.">
+  <meta property="og:image" content="https://tsasgra.github.io/demo_website/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Biểu đồ số dư 30 ngày tới của FinGuard, đánh dấu ngày tiền xuống thấp nhất">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Đăng nhập · FinGuard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,15 +33,28 @@
         <svg class="note-art" id="noteArt" aria-hidden="true"></svg>
         <span class="brand"><span class="brand-mark" id="brandMark"></span>FinGuard</span>
         <div class="pitch">
-          <h1>Biết rõ tiền của mình đi đâu.</h1>
-          <p>Ghi mỗi khoản thu, khoản chi trong vài giây. Cuối tháng nhìn lại là thấy ngay.</p>
+          <h1>Biết trước ngày nào tiền xuống thấp nhất.</h1>
+          <p>Ghi thu chi trong vài giây. FinGuard cộng sẵn trả góp, tiền phòng, hóa đơn sắp đến hạn và vẽ số dư 30 ngày tới cho bạn.</p>
         </div>
-        <ol class="mini" aria-label="Ví dụ một tháng">
-          <li class="pos">Lương tháng 11<span class="ld"></span><b class="num">+18.000.000</b></li>
-          <li>Tiền nhà<span class="ld"></span><b class="num">−4.500.000</b></li>
-          <li>Cơm trưa<span class="ld"></span><b class="num">−45.000</b></li>
-          <li class="tot">Còn lại<span class="ld"></span><b class="num">13.455.000 đ</b></li>
-        </ol>
+        <figure class="fc-demo" id="fcDemo" role="img" aria-label="Ví dụ số dư 30 ngày tới: hôm nay 3.600.000 đồng, xuống thấp nhất 860.000 đồng ngày 15/12 khi tiền phòng và MoMo Trả sau cùng đến hạn, rồi tăng lại khi có lương ngày 16/12.">
+          <div class="fc-plot" aria-hidden="true">
+            <svg class="fc-svg" viewBox="0 0 300 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="fcFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E0BE74" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="#E0BE74" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="fc-area" id="fcArea"/>
+              <path class="fc-line" id="fcLine"/>
+            </svg>
+            <span class="fc-dot" id="fcDot"></span>
+            <span class="fc-tag fc-now" data-day="0">Hôm nay<b class="num">3.600.000</b></span>
+            <span class="fc-tag fc-low" data-day="12">15/12 còn<b class="num">860.000 đ</b><small>Tiền phòng và MoMo Trả sau cùng đến hạn</small></span>
+            <span class="fc-tag fc-pay" data-day="13">16/12 có lương</span>
+          </div>
+          <div class="fc-axis" aria-hidden="true"><span>3/12</span><span>18/12</span><span>2/1</span></div>
+        </figure>
       </div>
     </section>
 
@@ -38,8 +66,6 @@
         </div>
 
         <form id="loginForm" role="tabpanel" aria-labelledby="tab-login" novalidate>
-          <h2>Chào mừng trở lại</h2>
-          <p class="sub">Đăng nhập để xem số dư và ghi khoản mới.</p>
           <p class="form-err" role="alert" hidden></p>
           <label class="f"><span class="lbl">Email</span><input class="txt" type="email" name="email" autocomplete="email" placeholder="ban@email.com" required></label>
           <label class="f"><span class="lbl">Mật khẩu</span><span class="pw"><input class="txt" type="password" name="password" autocomplete="current-password" required>
@@ -49,8 +75,6 @@
         </form>
 
         <form id="registerForm" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
-          <h2>Tạo tài khoản mới</h2>
-          <p class="sub">Miễn phí. Chỉ cần email và mật khẩu.</p>
           <p class="form-err" role="alert" hidden></p>
           <label class="f"><span class="lbl">Họ và tên</span><input class="txt" name="name" autocomplete="name" placeholder="Nguyễn Văn An" required></label>
           <label class="f"><span class="lbl">Email</span><input class="txt" type="email" name="email" autocomplete="email" placeholder="ban@email.com" required></label>
@@ -69,9 +93,11 @@
           <button class="btn btn-primary btn-lg" type="submit">Tạo tài khoản</button>
         </form>
 
-        <div class="or"><span>hoặc</span></div>
-        <button class="btn btn-ghost btn-lg demo" id="demoBtn" type="button">Dùng thử với tài khoản demo</button>
-        <p class="demo-note">Có sẵn dữ liệu thu chi 3 tháng gần nhất để bạn xem thử.</p>
+        <section class="demo-box" aria-labelledby="guestTitle">
+          <h2 id="guestTitle">Chưa muốn đăng ký?</h2>
+          <p id="guestNote">Dùng tài khoản khách, không cần email. Dữ liệu chỉ lưu trên trình duyệt này: đổi máy hoặc xóa dữ liệu trình duyệt là mất.</p>
+          <button class="btn btn-ghost btn-lg demo" id="guestBtn" type="button" aria-describedby="guestNote">Dùng tài khoản khách</button>
+        </section>
       </div>
     </main>
   </div>

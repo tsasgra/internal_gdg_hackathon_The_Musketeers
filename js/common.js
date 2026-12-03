@@ -430,7 +430,7 @@ window.FG = window.FG || {};
         <div class="me">
           <button class="avatar" type="button" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-controls="meMenu" aria-label="Tài khoản ${FG.esc(user.name)}">${FG.esc(initials(user.name))}</button>
           <div class="me-menu" id="meMenu" hidden>
-            <div class="me-who"><b>${FG.esc(user.name)}</b><span>${FG.esc(user.email)}</span></div>
+            <div class="me-who"><b>${FG.esc(user.guest ? 'Tài khoản khách' : user.name)}</b><span>${user.guest ? 'Dữ liệu chỉ lưu trên trình duyệt này' : FG.esc(user.email)}</span></div>
             <a href="onboarding.html">${FG.icon('sliders', 18)}Thiết lập tài chính</a>
             ${isDemo ? `<button type="button" id="resetDemoBtn">${FG.icon('refresh', 18)}Làm mới dữ liệu demo</button>` : ''}
             <button type="button" id="logoutBtn">${FG.icon('logout', 18)}Đăng xuất</button>
@@ -495,7 +495,7 @@ window.FG = window.FG || {};
         </section>
         <div class="foot-base">
           <span>© ${new Date().getFullYear()} FinGuard</span>
-          ${FG.config.USE_MOCK ? '<span>Bản demo: dữ liệu chỉ lưu trên trình duyệt này.</span>' : ''}
+          ${user.guest ? '<span>Tài khoản khách: dữ liệu chỉ lưu trên trình duyệt này.</span>' : FG.config.USE_MOCK ? '<span>Bản demo: dữ liệu chỉ lưu trên trình duyệt này.</span>' : ''}
           <span class="foot-keys">Nhấn <kbd>N</kbd> để ghi khoản mới</span>
         </div>
       </div>`;
@@ -592,4 +592,9 @@ window.FG = window.FG || {};
       },
     });
   };
+
+  // ---------- Cài lên màn hình chính, mở được khi mất mạng (sw.js) ----------
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 })(window.FG);

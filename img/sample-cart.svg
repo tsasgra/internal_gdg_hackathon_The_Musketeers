@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="720" viewBox="0 0 390 720" font-family="Arial, Helvetica, sans-serif">
+  <!-- Ảnh mẫu: màn hình thanh toán trả góp (dữ liệu giả, dùng để thử tính năng đọc ảnh) -->
+  <rect width="390" height="720" fill="#F4F4F5"/>
+  <rect width="390" height="44" fill="#fff"/>
+  <text x="20" y="28" font-size="14" fill="#111" font-weight="700">9:41</text>
+  <rect x="0" y="44" width="390" height="52" fill="#fff"/>
+  <path d="M24 70l8-8M24 70l8 8" stroke="#333" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <text x="195" y="76" font-size="17" fill="#111" font-weight="700" text-anchor="middle">Thanh toán</text>
+  <line x1="0" y1="96" x2="390" y2="96" stroke="#E4E4E7"/>
+
+  <rect x="0" y="106" width="390" height="78" fill="#fff"/>
+  <text x="20" y="132" font-size="13" fill="#71717A">Địa chỉ nhận hàng</text>
+  <text x="20" y="154" font-size="14" fill="#111">Nguyễn Văn An | 09xx xxx 123</text>
+  <text x="20" y="173" font-size="13" fill="#52525B">KTX khu B, Thủ Đức, TP. Hồ Chí Minh</text>
+
+  <rect x="0" y="194" width="390" height="128" fill="#fff"/>
+  <text x="20" y="220" font-size="13" fill="#111" font-weight="700">Shop Giày Sinh Viên</text>
+  <rect x="20" y="234" width="72" height="72" rx="8" fill="#ECECEF"/>
+  <path d="M30 284c10-2 20-12 26-22l8 4c6 3 14 4 20 6v10H30z" fill="#fff" stroke="#A1A1AA" stroke-width="2"/>
+  <path d="M30 290h54" stroke="#A1A1AA" stroke-width="3"/>
+  <text x="106" y="254" font-size="15" fill="#111">Giày Sneaker trắng</text>
+  <text x="106" y="274" font-size="13" fill="#71717A">Phân loại: Trắng, size 41</text>
+  <text x="106" y="298" font-size="15" fill="#111" font-weight="700">₫1.200.000</text>
+  <text x="370" y="298" font-size="13" fill="#71717A" text-anchor="end">x1</text>
+
+  <rect x="0" y="332" width="390" height="196" fill="#fff"/>
+  <text x="20" y="360" font-size="14" fill="#111" font-weight="700">Phương thức thanh toán</text>
+  <rect x="20" y="374" width="350" height="138" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+  <circle cx="44" cy="400" r="9" fill="#F97316"/>
+  <circle cx="44" cy="400" r="4" fill="#fff"/>
+  <text x="62" y="405" font-size="15" fill="#111" font-weight="700">SPayLater</text>
+  <text x="352" y="405" font-size="13" fill="#EA580C" text-anchor="end">0% lãi</text>
+  <text x="40" y="436" font-size="14" fill="#111">Trả góp 3 kỳ</text>
+  <text x="352" y="436" font-size="15" fill="#111" font-weight="700" text-anchor="end">₫400.000 x 3 tháng</text>
+  <text x="40" y="464" font-size="13" fill="#52525B">Hạn thanh toán: ngày 15 hàng tháng</text>
+  <text x="40" y="490" font-size="13" fill="#52525B">Kỳ đầu tiên: 15/12</text>
+
+  <rect x="0" y="538" width="390" height="98" fill="#fff"/>
+  <text x="20" y="566" font-size="13" fill="#52525B">Tổng tiền hàng</text>
+  <text x="370" y="566" font-size="13" fill="#111" text-anchor="end">₫1.200.000</text>
+  <text x="20" y="590" font-size="13" fill="#52525B">Phí vận chuyển</text>
+  <text x="370" y="590" font-size="13" fill="#111" text-anchor="end">₫0</text>
+  <text x="20" y="618" font-size="14" fill="#111" font-weight="700">Tổng thanh toán</text>
+  <text x="370" y="618" font-size="17" fill="#EA580C" font-weight="700" text-anchor="end">₫1.200.000</text>
+
+  <rect x="0" y="656" width="390" height="64" fill="#fff"/>
+  <line x1="0" y1="656" x2="390" y2="656" stroke="#E4E4E7"/>
+  <text x="20" y="686" font-size="12" fill="#71717A">Tổng thanh toán</text>
+  <text x="20" y="706" font-size="16" fill="#EA580C" font-weight="700">₫1.200.000</text>
+  <rect x="236" y="666" width="138" height="44" rx="6" fill="#EA580C"/>
+  <text x="305" y="694" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Đặt hàng</text>
+</svg>
