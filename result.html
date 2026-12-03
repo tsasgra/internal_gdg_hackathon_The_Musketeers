@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kết quả kiểm tra · FinGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="result">
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <a class="link back" href="guard.html" id="backLink"></a>
+
+    <div id="empty" hidden class="panel res-empty">
+      <h1>Chưa có giỏ hàng nào để kiểm tra</h1>
+      <p>Thả ảnh trang thanh toán trả góp, FinGuard sẽ cho bạn biết số dư 60 ngày tới nếu chốt đơn.</p>
+      <a class="btn btn-primary btn-lg" href="guard.html" id="emptyBtn"></a>
+    </div>
+
+    <p id="loading" class="res-loading" hidden role="status">Đang tính số dư 60 ngày tới nếu chốt đơn…</p>
+
+    <div id="loadErr" hidden class="panel res-empty" role="alert">
+      <h1>Chưa kiểm tra được giỏ hàng</h1>
+      <p id="loadErrMsg"></p>
+      <button class="btn btn-primary" type="button" id="retry">Thử lại</button>
+    </div>
+
+    <div id="res" hidden>
+      <!-- Kết luận -->
+      <section class="verdict" id="verdict" aria-labelledby="vdTitle">
+        <div class="vd-top" id="vdTop"></div>
+        <h1 class="vd-h" id="vdTitle"></h1>
+        <p class="vd-num num" id="vdNum"></p>
+        <p class="vd-sub" id="vdSub"></p>
+        <div class="vd-causes" id="vdCauses"></div>
+        <p class="vd-nudge" id="vdNudge" hidden></p>
+      </section>
+
+      <div class="res-grid">
+        <section class="section res-chart" aria-labelledby="chartTitle">
+          <div class="sec-head">
+            <h2 id="chartTitle">Số dư 60 ngày tới</h2>
+            <ul class="fc-legend" id="legend"></ul>
+          </div>
+          <p class="sec-sub" id="chartSub"></p>
+          <div class="chart-wrap">
+            <svg class="chart fc" id="chart" role="img" aria-label="Biểu đồ dự báo số dư 60 ngày tới, nếu mua và nếu không mua"></svg>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <div class="item-card" id="itemCard"></div>
+        </section>
+
+        <aside class="res-act" aria-labelledby="actTitle">
+          <h2 id="actTitle">Bạn muốn làm gì?</h2>
+          <div class="acts" id="acts"></div>
+          <div class="plan panel" id="plan" hidden tabindex="-1" aria-labelledby="planTitle"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Điều hướng"></nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cashflow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>

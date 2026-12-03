@@ -1,0 +1,27 @@
+{
+  "_note": "Dữ liệu tài khoản demo khớp kịch bản thuyết trình. Ngày tính tương đối so với hôm nay: dueDay = ngày đến hạn hàng tháng, paid = số kỳ đã trả, hoursAgo = tạo cách đây bao nhiêu giờ. balances = số dư cuối cùng của từng tài khoản (giao dịch 90 ngày qua được sinh tự động cho khớp).",
+  "profile": {
+    "onboarded": true,
+    "income": 4000000,
+    "payday": 16,
+    "incomeLabel": "Bố mẹ gửi + lương part-time",
+    "livingMonthly": 2250000,
+    "buffer": 300000,
+    "fixed": [
+      { "name": "Tiền phòng trọ", "amount": 1200000, "day": 15 },
+      { "name": "Gói cước 4G", "amount": 90000, "day": 12 },
+      { "name": "Điện nước", "amount": 250000, "day": 25 }
+    ]
+  },
+  "balances": { "cash": 350000, "bank": 3300000, "ewallet": 450000 },
+  "debts": [
+    { "platform": "SPayLater", "item": "Tai nghe Bluetooth", "amount": 350000, "count": 3, "paid": 1, "dueDay": 10 },
+    { "platform": "MoMo Trả sau", "item": "Áo khoác gió", "amount": 200000, "count": 3, "paid": 0, "dueDay": 15 }
+  ],
+  "goals": [
+    { "name": "Quỹ dự phòng", "target": 2000000, "saved": 500000, "perDay": 25000, "days": 60 }
+  ],
+  "cooldowns": [
+    { "name": "Tai nghe gaming", "platform": "Kredivo", "total": 890000, "count": 3, "amount": 297000, "dueDay": 5, "status": "dropped", "hoursAgo": 70 }
+  ]
+}

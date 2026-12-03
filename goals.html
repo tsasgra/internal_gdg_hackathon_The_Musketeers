@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mục tiêu · FinGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="goals">
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Mục tiêu</h1>
+        <p>Hũ tích lũy để mua thẳng thay vì trả góp, và những món bạn đang cho mình 48 giờ suy nghĩ.</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-primary" type="button" id="newJarBtn"></button>
+      </div>
+    </div>
+
+    <dl class="note sum gl-sum" id="glSum"></dl>
+
+    <section class="section gl-sec" id="jars" aria-labelledby="jarsTitle">
+      <div class="sec-head"><h2 id="jarsTitle">Hũ tích lũy</h2><span class="sec-note" id="jarsNote"></span></div>
+      <div class="jars" id="jarList"></div>
+    </section>
+
+    <section class="section gl-sec" id="cool" aria-labelledby="coolTitle">
+      <div class="sec-head"><h2 id="coolTitle">Đang chờ 48 giờ</h2><a class="link" href="guard.html">Kiểm tra món mới</a></div>
+      <ul class="cools" id="coolList"></ul>
+      <details class="history" id="history" hidden>
+        <summary>Đã quyết định</summary>
+        <ul class="hist" id="histList"></ul>
+      </details>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Điều hướng"></nav>
+
+  <!-- Tạo hũ mới -->
+  <dialog class="modal jar-modal" id="jarDialog" aria-labelledby="jarDlgTitle">
+    <form id="jarForm" novalidate>
+      <h2 id="jarDlgTitle">Tạo hũ tích lũy</h2>
+      <p>Mỗi ngày để riêng một ít. Tiền trong hũ vẫn nằm trong tài khoản của bạn, nhưng không tính vào số dư khả dụng.</p>
+      <label class="field"><span class="lbl">Để dành cho</span><input class="txt" id="jName" maxlength="60" autocomplete="off" placeholder="Ví dụ: Laptop mới, Quỹ dự phòng"></label>
+      <div class="jar-two">
+        <label class="field"><span class="lbl">Số tiền cần</span><input class="txt num" id="jTarget" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+        <label class="field"><span class="lbl">Trong bao lâu</span><select class="txt" id="jDays">
+          <option value="14">2 tuần</option><option value="30" selected>1 tháng</option><option value="45">6 tuần</option><option value="60">2 tháng</option><option value="90">3 tháng</option><option value="180">6 tháng</option>
+        </select></label>
+      </div>
+      <p class="jar-per" id="jPer" aria-live="polite"></p>
+      <p class="err" id="jErr" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" value="cancel" id="jCancel">Hủy</button>
+        <button class="btn btn-primary" type="submit">Tạo hũ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cashflow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>

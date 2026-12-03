@@ -1,0 +1,231 @@
+/* FinGuard — Mực & vàng. Màn hình vừa và nhỏ (nạp sau style.css). */
+@media (max-width:1100px){
+  .dash-grid,.rec-grid{grid-template-columns:1fr;gap:36px}
+  .recent,.today{position:static}
+}
+@media (max-width:980px){
+  .sum{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sum .count{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:baseline;border-left:0!important;border-top:1px solid var(--frame);padding:10px 26px}
+  .book-day{grid-template-columns:120px minmax(0,1fr);gap:18px}
+}
+@media (max-width:760px){
+  .topbar-in{padding:0 18px;height:56px}
+  .nav,.topbar-end .btn{display:none}
+  main{padding:18px 16px 40px}
+  .foot-in{grid-template-columns:1fr 1fr;gap:24px 16px;padding:28px 16px calc(68px + 28px + env(safe-area-inset-bottom))}
+  .foot-brand,.foot-team,.foot-base{grid-column:1/-1}
+  .foot-team ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+  .foot-base{flex-direction:column}
+  .foot-keys{display:none}
+  .page-head{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:16px}
+  .page-head h1{font-size:22px}
+  .note{border-radius:var(--r-note)}
+  .note::before{inset:7px;border-radius:calc(var(--r-note) - 7px)}
+  .row-amt{font-size:19px}
+  .tabbar{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:30;height:68px;padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--surface) 96%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--faint);text-decoration:none;padding:8px 0}
+  .tabbar a[aria-current="page"]{color:var(--text)}
+  .tabbar .tab-add{justify-self:center;width:56px;height:56px;padding:0;border-radius:var(--r-lg);border:0;background:var(--btn);color:var(--btn-fg);display:grid;place-items:center;transform:translateY(-12px);box-shadow:0 10px 24px var(--btn-shadow);text-decoration:none}
+  .tabbar .tab-add[aria-current="page"]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent);color:var(--btn-fg)}
+  .toast{bottom:88px}
+
+  /* Tổng quan */
+  .greet{flex-direction:column;gap:2px;margin-bottom:14px}
+  .greet h1{font-size:19px}
+  .hero .note-body{padding:24px 22px 0;min-height:0}
+  .accounts{grid-template-columns:1fr;margin-left:-22px;margin-right:-22px;margin-top:22px}
+  .acc{padding:12px 22px;flex-direction:row;justify-content:space-between;align-items:baseline}
+  .acc + .acc{border-left:0;border-top:1px solid var(--frame)}
+  .acc-val{font-size:24px}
+  .stats{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+  .stat:nth-child(3){grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
+  .stat{padding:14px 16px}
+  .stat dd{font-size:28px}
+  .legend{grid-template-columns:1fr}
+  .spend-pair{grid-template-columns:1fr;gap:0}
+  .spend-col + .spend-col{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+  .donut{width:176px}
+  .chart{height:220px}
+  .recent{padding:18px 16px 6px;border-radius:var(--r-lg)}
+  dialog.sheet{width:100vw;height:auto;max-height:92dvh;margin:auto 0 0;border-left:0;border-top:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0}
+  dialog.sheet[open]{animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+  .sheet-amount input{font-size:52px}
+  .pad button{height:44px}
+
+  /* Ghi thu chi */
+  .entry{padding:8px;border-radius:var(--r-lg)}
+  .e-note{padding:18px 18px 0;min-height:0}
+  .e-top{flex-wrap:wrap}
+  .e-label{margin-top:16px}
+  .quick{margin:14px -18px 0;padding:12px 18px 14px;gap:6px}
+  .quick button{font-size:17px;padding:0 10px}
+  .e-body{padding:20px 6px 4px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile-add{grid-column:1 / -1;justify-content:center}
+  .cm-icons{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cm-colors{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .cat-modal form{padding:18px 16px 0}
+  .cm-actions{margin:18px -16px 0;padding:12px 16px 16px}
+  .cm-actions .btn{flex:1;min-width:0}
+  .cm-actions .btn-danger{flex:none}
+  .accs{grid-template-columns:1fr}
+  .accs .tile > span{flex-direction:row;justify-content:space-between;align-items:center}
+  .e-two{grid-template-columns:1fr}
+  .e-hint{display:none}
+  .e-foot{flex-wrap:wrap}
+  .e-foot .btn-lg{flex:1;min-width:0}
+  .today{padding:18px 16px 6px;border-radius:var(--r-lg)}
+
+  /* Sổ giao dịch */
+  .head-actions{order:2}
+  .toolbar{gap:8px}
+  .month-pick{width:100%;justify-content:space-between}
+  .period-btn{flex:1;min-width:0}
+  .period-pop{left:0;right:0;width:auto}
+  .book-month{font-size:17px;margin-top:22px}
+  .toolbar .seg{flex:1}
+  .toolbar .seg button{padding:0 10px}
+  .toolbar select.txt{flex:1;width:auto;min-width:0;padding-right:32px;background-position:right 12px center}
+  .search{flex-basis:100%}
+  .sum{grid-template-columns:1fr 1fr}
+  .sum > div{padding:12px 18px}
+  .sum > div:nth-child(3){grid-column:1 / -1;border-left:0;border-top:1px solid var(--frame)}
+  .sum .count{padding:10px 18px}
+  .sum dd{font-size:26px}
+  .book-day{grid-template-columns:1fr;gap:4px;padding:16px 0 10px}
+  .day-side{position:static;display:flex;align-items:baseline;gap:10px}
+  .day-num{font-size:30px}
+  .day-name{margin:0}
+  .day-net{margin:0 0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ---------- Tính năng dự báo: màn hình vừa ---------- */
+@media (max-width:1100px){
+  .ob-grid{grid-template-columns:1fr}
+  .ob-sum{position:static}
+}
+@media (max-width:1180px) and (min-width:761px){
+  .topbar-in{gap:20px}
+  .nav a{padding:8px 10px}
+  .topbar-end .btn{padding:0 14px}
+}
+@media (max-width:980px) and (min-width:761px){
+  .topbar-end .btn{width:42px;padding:0;font-size:0;gap:0}
+}
+/* ---------- Tính năng dự báo: điện thoại ---------- */
+@media (max-width:760px){
+  .tabbar{grid-template-columns:repeat(2,1fr) 72px repeat(2,1fr)}
+  .tabbar a{font-size:11px}
+  .tabbar a span{white-space:nowrap}
+  .tabbar .tab-add{width:60px;height:60px;border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;font-size:10.5px;font-weight:700;color:var(--btn-fg)}
+  .tabbar .tab-add[aria-current="page"]{color:var(--btn-fg)}
+
+  .steps{gap:6px;margin-bottom:16px}
+  .steps button{height:46px;padding:0 12px;gap:8px;font-size:13px}
+  .steps b{width:24px;height:24px;font-size:15px}
+  .ob-form{padding:20px 16px 16px}
+  .ob-step h2{font-size:19px}
+  .bm-row input{font-size:48px}
+  .fixed-cols{display:none}
+  .fixed-list li{grid-template-columns:minmax(0,1fr) 36px;grid-template-areas:"n x" "a a" "d d";padding:10px;border:1px solid var(--line);border-radius:var(--r-md)}
+  .fixed-list [data-f=name]{grid-area:n}
+  .fixed-list [data-f=amount]{grid-area:a}
+  .fixed-list [data-f=day]{grid-area:d}
+  .fixed-list [data-rm]{grid-area:x}
+  .fixed-list .num{text-align:left}
+  .ob-split{grid-template-columns:1fr}
+  .dc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dc-grid label:first-child{grid-column:1 / -1}
+  .dc-src{flex:1;min-width:0}
+  .dc-grid .wide{grid-column:1 / -1}
+  .ob-foot{flex-wrap:wrap}
+  .ob-count{order:-1;width:100%;margin:0}
+  .ob-foot .btn-lg{flex:1;min-width:0}
+  .ob-sum{padding:18px 16px}
+}
+@media (max-width:420px){
+  .steps li:not(.is-current) span{display:none}
+  .steps{grid-template-columns:auto auto auto}
+  .steps li.is-current{flex:1}
+}
+
+/* ---------- Kiểm tra trước khi mua + Kết quả ---------- */
+@media (max-width:1100px){
+  .gd-grid,.res-grid{grid-template-columns:1fr}
+  .gd-ctx{position:static}
+}
+@media (max-width:760px){
+  .gd-drop{min-height:300px}
+  .gd-drop-in{padding:34px 20px 22px}
+  .gd-drop-t{font-size:20px}
+  .gd-drop-strip{padding:12px 16px 14px;gap:8px}
+  .gd-drop-strip span{width:100%}
+  .gd-drop-strip .btn{flex:1}
+  .gd-read{grid-template-columns:1fr;padding:16px}
+  .scan{max-height:260px}
+  .review{padding:18px 16px 16px}
+  .rv-body{grid-template-columns:1fr;gap:16px}
+  .rv-shot{max-height:180px}
+  .rv-row3{grid-template-columns:1fr 1fr}
+  .rv-row3 label:first-child{grid-column:1 / -1}
+  .rv-foot{flex-direction:column-reverse}
+  .rv-foot .btn{width:100%}
+  .gd-ctx{padding:18px 16px}
+
+  .verdict{padding:20px 18px 18px;border-radius:var(--r-lg)}
+  .vd-h{font-size:19px;margin-top:14px}
+  .vd-num{font-size:64px}
+  .vd-sub{font-size:14px}
+  .vd-causes ul{grid-template-columns:1fr}
+  .res-grid{gap:28px;margin-top:24px}
+  .item-card{flex-wrap:wrap}
+  .item-card img,.ic-ph{width:56px;height:56px}
+  .plan-foot .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .scan i{animation:none;transform:translateY(120px)}
+}
+
+/* ---------- Mục tiêu ---------- */
+@media (max-width:980px){
+  .cool{grid-template-columns:52px minmax(0,1fr) auto}
+  .cool-act{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .jars{grid-template-columns:1fr}
+  .jar-new{min-height:120px}
+  .cool{grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:14px}
+  .cool-ring{width:44px;height:44px}
+  .cool-time b{font-size:22px}
+  .cool-act{flex-direction:column}
+  .cool-act .btn{width:100%}
+  .jar-two{grid-template-columns:1fr}
+}
+
+/* ---------- Tổng quan: dự báo ---------- */
+@media (max-width:1100px){
+  /* Một cột: bỏ hai khung cột để xếp lại thứ tự — việc cần làm trước, biểu đồ và thống kê sau */
+  .dash-main,.dash-side{display:contents}
+  .dash-grid{grid-template-areas:"dues" "cta" "recent" "chart" "month";gap:20px}
+  .dg-dues{grid-area:dues}
+  .dg-cta{grid-area:cta}
+  .dg-recent{grid-area:recent}
+  .dg-chart{grid-area:chart;margin-top:16px}
+  .dg-month{grid-area:month}
+  .dash-main .section + .section{margin-top:8px}
+}
+@media (max-width:760px){
+  .hero-top{flex-direction:column;gap:14px}
+  .hero-act{width:100%;justify-content:stretch;flex-wrap:nowrap}
+  .hero-act .btn{flex:1;min-width:0;padding:0 8px;font-size:13.5px;gap:6px}
+  .fc-sub{font-size:13.5px}
+  .accounts{grid-auto-flow:row}
+  .guard-cta{flex-wrap:wrap;padding:14px}
+  .guard-cta .btn{width:100%}
+  .plan-bar{flex-wrap:wrap}
+  .due{grid-template-columns:40px minmax(0,1fr) auto}
+  .sec-head{flex-wrap:wrap}
+}

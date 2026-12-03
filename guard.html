@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm tra trước khi mua · FinGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="guard">
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Kiểm tra trước khi mua</h1>
+        <p>Chụp màn hình trang thanh toán trả góp rồi thả vào đây. FinGuard đọc ảnh và cho bạn biết số dư 60 ngày tới sẽ ra sao nếu chốt đơn.</p>
+      </div>
+    </div>
+
+    <div class="gd-grid">
+      <section class="gd-main" aria-label="Ảnh giỏ hàng">
+        <!-- Bước 1: thả ảnh -->
+        <div id="pickStep">
+          <div class="note gd-drop" id="drop" tabindex="0" role="button" aria-label="Chọn ảnh giỏ hàng" aria-describedby="dropHint">
+            <svg class="note-art" id="noteArt" aria-hidden="true"></svg>
+            <div class="gd-drop-in">
+              <span class="gd-drop-ic" id="dropIc"></span>
+              <span class="gd-drop-t">Thả ảnh giỏ hàng vào đây</span>
+              <span class="gd-drop-s" id="dropHint">Dán bằng <kbd>Ctrl</kbd>+<kbd>V</kbd> hoặc <u data-pick>chọn ảnh từ máy</u>. Ảnh được thu nhỏ trước khi gửi.</span>
+            </div>
+            <div class="gd-drop-strip">
+              <span>Chưa có ảnh?</span>
+              <button class="btn btn-ghost on-note" type="button" id="sampleBtn"></button>
+              <button class="btn btn-ghost on-note" type="button" id="manualBtn"></button>
+            </div>
+          </div>
+          <p class="err" id="err" aria-live="polite"></p>
+        </div>
+
+        <!-- Bước 2: AI đang đọc -->
+        <div class="panel gd-read" id="readStep" hidden aria-live="polite">
+          <figure class="scan" id="readImg"></figure>
+          <div class="gd-read-txt">
+            <h2>Gemini đang đọc ảnh…</h2>
+            <ol class="read-steps" id="readSteps">
+              <li>Tìm tên món hàng và tổng tiền</li>
+              <li>Tìm gói trả góp: ví, số kỳ, tiền mỗi kỳ</li>
+              <li>Đọc ngày đến hạn hàng tháng</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Bước 3: kiểm tra lại -->
+        <form class="panel review" id="review" hidden novalidate aria-labelledby="rvTitle">
+          <div class="rv-head">
+            <h2 id="rvTitle" tabindex="-1">Kiểm tra lại thông tin</h2>
+            <span class="rv-src" id="rvSrc"></span>
+          </div>
+          <div class="rv-body">
+            <figure class="rv-shot" id="rvShot"></figure>
+            <div class="rv-fields">
+              <label class="rv-name"><span class="lbl">Món hàng</span><input class="txt" id="fName" maxlength="60" autocomplete="off" placeholder="Ví dụ: Giày Sneaker"></label>
+              <fieldset class="field">
+                <legend class="lbl">Ví trả sau</legend>
+                <div class="chips" id="fPlat"></div>
+              </fieldset>
+              <div class="rv-row3">
+                <label><span class="lbl">Tổng tiền</span><input class="txt num" id="fTotal" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+                <label><span class="lbl">Số kỳ</span><select class="txt" id="fCount"></select></label>
+                <label><span class="lbl">Mỗi kỳ</span><input class="txt num" id="fAmount" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+              </div>
+              <div class="rv-row2">
+                <label><span class="lbl">Hạn trả hàng tháng</span><select class="txt" id="fDay"></select></label>
+                <label><span class="lbl">Kỳ đầu tiên</span><input class="txt" type="date" id="fFirst"></label>
+              </div>
+              <p class="rv-sum" id="rvSum" aria-live="polite"></p>
+              <p class="err" id="rvErr" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="rv-foot">
+            <button class="btn btn-ghost" type="button" id="againBtn">Chọn ảnh khác</button>
+            <button class="btn btn-primary btn-lg" type="submit" id="goBtn">Xem dự báo nếu mua</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel gd-ctx" aria-labelledby="ctxTitle">
+        <h2 id="ctxTitle">Tình hình của bạn hôm nay</h2>
+        <div id="ctx"></div>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Điều hướng"></nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cashflow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/guard.js"></script>
+</body>
+</html>

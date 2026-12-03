@@ -1,0 +1,16 @@
+{
+  "expense": {
+    "amount": 45000,
+    "category": "food",
+    "note": "Cơm tấm sườn",
+    "merchant": "Quán Cơm Tấm 79",
+    "confidence": 0.91
+  },
+  "income": {
+    "amount": 500000,
+    "category": "gift",
+    "note": "Mẹ gửi tiền ăn tuần này",
+    "sender": "NGUYEN THI HOA",
+    "confidence": 0.95
+  }
+}

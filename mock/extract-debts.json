@@ -1,0 +1,7 @@
+{
+  "confidence": 0.9,
+  "debts": [
+    { "platform": "SPayLater", "item": "Tai nghe Bluetooth", "amount": 350000, "count": 3, "paid": 1, "dueDay": 10 },
+    { "platform": "MoMo Trả sau", "item": "Áo khoác gió", "amount": 200000, "count": 3, "paid": 0, "dueDay": 15 }
+  ]
+}

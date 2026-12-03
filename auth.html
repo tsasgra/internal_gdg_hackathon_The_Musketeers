@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập · FinGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="auth">
+  <div class="auth">
+    <section class="side" aria-label="Giới thiệu FinGuard">
+      <div class="note">
+        <svg class="note-art" id="noteArt" aria-hidden="true"></svg>
+        <span class="brand"><span class="brand-mark" id="brandMark"></span>FinGuard</span>
+        <div class="pitch">
+          <h1>Biết rõ tiền của mình đi đâu.</h1>
+          <p>Ghi mỗi khoản thu, khoản chi trong vài giây. Cuối tháng nhìn lại là thấy ngay.</p>
+        </div>
+        <ol class="mini" aria-label="Ví dụ một tháng">
+          <li class="pos">Lương tháng 11<span class="ld"></span><b class="num">+18.000.000</b></li>
+          <li>Tiền nhà<span class="ld"></span><b class="num">−4.500.000</b></li>
+          <li>Cơm trưa<span class="ld"></span><b class="num">−45.000</b></li>
+          <li class="tot">Còn lại<span class="ld"></span><b class="num">13.455.000 đ</b></li>
+        </ol>
+      </div>
+    </section>
+
+    <main class="form-side">
+      <div class="card">
+        <div class="seg" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản">
+          <button type="button" role="tab" id="tab-login" aria-controls="loginForm" aria-selected="true">Đăng nhập</button>
+          <button type="button" role="tab" id="tab-register" aria-controls="registerForm" aria-selected="false" tabindex="-1">Tạo tài khoản</button>
+        </div>
+
+        <form id="loginForm" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h2>Chào mừng trở lại</h2>
+          <p class="sub">Đăng nhập để xem số dư và ghi khoản mới.</p>
+          <p class="form-err" role="alert" hidden></p>
+          <label class="f"><span class="lbl">Email</span><input class="txt" type="email" name="email" autocomplete="email" placeholder="ban@email.com" required></label>
+          <label class="f"><span class="lbl">Mật khẩu</span><span class="pw"><input class="txt" type="password" name="password" autocomplete="current-password" required>
+            <button type="button" data-eye aria-label="Hiện mật khẩu"></button></span>
+          </label>
+          <button class="btn btn-primary btn-lg" type="submit">Đăng nhập</button>
+        </form>
+
+        <form id="registerForm" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+          <h2>Tạo tài khoản mới</h2>
+          <p class="sub">Miễn phí. Chỉ cần email và mật khẩu.</p>
+          <p class="form-err" role="alert" hidden></p>
+          <label class="f"><span class="lbl">Họ và tên</span><input class="txt" name="name" autocomplete="name" placeholder="Nguyễn Văn An" required></label>
+          <label class="f"><span class="lbl">Email</span><input class="txt" type="email" name="email" autocomplete="email" placeholder="ban@email.com" required></label>
+          <label class="f"><span class="lbl">Mật khẩu</span><span class="pw"><input class="txt" type="password" name="password" autocomplete="new-password" minlength="6" required aria-describedby="pwHint"><button type="button" data-eye aria-label="Hiện mật khẩu"></button></span><span class="f-hint" id="pwHint">Ít nhất 6 ký tự</span></label>
+          <details class="opening">
+            <summary>Nhập số tiền bạn đang có <span>(có thể bỏ qua)</span></summary>
+            <div class="in">
+              <p>Để số dư trên FinGuard khớp với thực tế ngay từ đầu.</p>
+              <div class="grid3">
+                <label><span class="lbl">Tiền mặt</span><input class="txt money num" name="cash" inputmode="numeric" placeholder="0"></label>
+                <label><span class="lbl">Ngân hàng</span><input class="txt money num" name="bank" inputmode="numeric" placeholder="0"></label>
+                <label><span class="lbl">Ví điện tử</span><input class="txt money num" name="ewallet" inputmode="numeric" placeholder="0"></label>
+              </div>
+            </div>
+          </details>
+          <button class="btn btn-primary btn-lg" type="submit">Tạo tài khoản</button>
+        </form>
+
+        <div class="or"><span>hoặc</span></div>
+        <button class="btn btn-ghost btn-lg demo" id="demoBtn" type="button">Dùng thử với tài khoản demo</button>
+        <p class="demo-note">Có sẵn dữ liệu thu chi 3 tháng gần nhất để bạn xem thử.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cashflow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

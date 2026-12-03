@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng quan · FinGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <div class="greet">
+      <h1 id="greeting">Xin chào</h1>
+      <p id="today"></p>
+    </div>
+
+    <!-- Tờ tiền: số dư khả dụng, dự báo 30 ngày, từng tài khoản -->
+    <section class="note hero" aria-labelledby="balLbl">
+      <svg class="note-art" id="noteArt" aria-hidden="true"></svg>
+      <div class="note-body">
+        <div class="hero-top">
+          <div>
+            <p class="note-label" id="balLbl">Số dư khả dụng hôm nay</p>
+            <p class="balance num" id="balance"><span class="val" id="balTotal">0</span><span class="cur">đ</span></p>
+            <a class="bal-jar" id="balJar" href="goals.html#jars" hidden></a>
+          </div>
+          <div class="hero-act">
+            <a class="btn btn-ghost on-note" href="record.html?type=income" id="inBtn"></a>
+            <a class="btn btn-primary on-note" href="record.html?type=expense" id="outBtn"></a>
+          </div>
+        </div>
+        <p class="note-sub fc-sub" id="noteSub"></p>
+        <dl class="accounts" id="accounts"></dl>
+      </div>
+    </section>
+
+    <div class="plan-bar" id="planBar" hidden></div>
+
+    <div class="dash-grid">
+      <div class="dash-main">
+        <section class="section dg-chart" aria-labelledby="chartTitle">
+          <div class="sec-head">
+            <h2 id="chartTitle">Số dư 30 ngày tới</h2>
+            <div class="seg" role="tablist" aria-label="Khoảng thời gian">
+              <button type="button" role="tab" id="tabNext" aria-selected="true" aria-controls="fcWrap">30 ngày tới</button>
+              <button type="button" role="tab" id="tabPast" aria-selected="false" aria-controls="pastWrap" tabindex="-1">30 ngày qua</button>
+            </div>
+          </div>
+          <p class="sec-sub" id="flowNote"></p>
+          <div class="chart-wrap" id="fcWrap" role="tabpanel" aria-labelledby="tabNext">
+            <svg class="chart fc" id="fcChart" role="img" aria-label="Biểu đồ dự báo số dư cuối mỗi ngày trong 30 ngày tới"></svg>
+            <div class="tip" id="fcTip" hidden></div>
+          </div>
+          <div class="chart-wrap" id="pastWrap" role="tabpanel" aria-labelledby="tabPast" hidden>
+            <svg class="chart" id="chart" role="img" aria-label="Biểu đồ số dư cuối mỗi ngày trong 30 ngày qua"></svg>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+        </section>
+
+        <section class="section dg-month" aria-labelledby="monthTitle">
+          <div class="sec-head">
+            <h2 id="monthTitle" aria-live="polite">Tháng này</h2>
+            <div class="month-nav">
+              <button class="icon-btn" type="button" id="prevMonth" aria-label="Tháng trước"></button>
+              <button class="icon-btn" type="button" id="nextMonth" aria-label="Tháng sau"></button>
+            </div>
+          </div>
+          <dl class="stats" id="stats"></dl>
+          <div class="spend spend-pair">
+            <div class="spend-col">
+              <div class="spend-title">Chi vào đâu</div>
+              <figure class="donut" id="expFig">
+                <svg class="donut-svg" id="expDonut" viewBox="0 0 120 120" role="img"></svg>
+                <figcaption class="donut-c" aria-hidden="true"><b class="num" id="expVal"></b><span id="expLbl"></span></figcaption>
+              </figure>
+              <ul class="legend" id="expLegend"></ul>
+            </div>
+            <div class="spend-col">
+              <div class="spend-title">Tiền đến từ đâu</div>
+              <figure class="donut" id="incFig">
+                <svg class="donut-svg" id="incDonut" viewBox="0 0 120 120" role="img"></svg>
+                <figcaption class="donut-c" aria-hidden="true"><b class="num" id="incVal"></b><span id="incLbl"></span></figcaption>
+              </figure>
+              <ul class="legend" id="incLegend"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-side">
+        <section class="recent dues dg-dues" aria-labelledby="duesTitle">
+          <div class="sec-head">
+            <h2 id="duesTitle">Sắp đến hạn</h2>
+            <a class="link" href="onboarding.html">Sửa</a>
+          </div>
+          <p class="dues-sub" id="duesSub"></p>
+          <ul class="due-list" id="dueList"></ul>
+        </section>
+
+        <a class="guard-cta dg-cta" href="guard.html" id="guardCta"></a>
+
+        <section class="recent dg-recent" aria-labelledby="recentTitle">
+          <div class="sec-head">
+            <h2 id="recentTitle">Giao dịch gần đây</h2>
+            <a class="link" href="transactions.html">Mở sổ giao dịch</a>
+          </div>
+          <div id="recent"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Điều hướng"></nav>
+
+  <!-- Ngăn nhập nhanh -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle" data-type="expense">
+    <form id="addForm" novalidate>
+      <div class="sheet-head">
+        <h2 id="sheetTitle">Ghi khoản mới</h2>
+        <button class="icon-btn" type="button" id="sheetClose" aria-label="Đóng"></button>
+      </div>
+      <div class="sheet-body">
+        <div class="seg" role="radiogroup" aria-label="Loại giao dịch">
+          <label><input type="radio" name="type" value="expense" checked><span>Khoản chi</span></label>
+          <label><input type="radio" name="type" value="income"><span>Khoản thu</span></label>
+        </div>
+
+        <label class="sheet-amount">
+          <span class="sr-only">Số tiền</span>
+          <input id="amt" class="num" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="amtErr">
+          <span class="cur">đ</span>
+        </label>
+        <p class="err" id="amtErr" aria-live="polite"></p>
+        <div class="pad" id="pad" role="group" aria-label="Bàn phím số">
+          <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+          <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+          <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+          <button type="button">000</button><button type="button">0</button>
+          <button type="button" data-k="del" aria-label="Xóa một chữ số"></button>
+        </div>
+
+        <fieldset class="field">
+          <legend class="lbl">Danh mục</legend>
+          <div class="chips" id="sheetCats"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="lbl" id="sheetAccLegend">Trả từ tài khoản</legend>
+          <div class="chips" id="sheetAccs"></div>
+        </fieldset>
+
+        <div class="field sheet-two">
+          <label><span class="lbl">Ngày</span>
+            <select class="txt" id="sheetDay"></select>
+          </label>
+          <label><span class="lbl">Ghi chú</span>
+            <input class="txt" id="sheetNote" maxlength="80" placeholder="Ví dụ: cơm trưa" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-primary" type="submit" id="sheetSave" disabled>Lưu khoản chi</button>
+        <a class="link sheet-more" href="record.html">Chọn ngày khác hoặc ghi chi tiết hơn</a>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cashflow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

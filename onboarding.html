@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiết lập tài chính · FinGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="onboarding">
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Thiết lập tài chính</h1>
+        <p>Ba bước, khoảng hai phút. FinGuard dùng các con số này để dự báo số dư của bạn trong 30 ngày tới.</p>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Các bước thiết lập">
+      <li><button type="button" data-go="0"><b>1</b><span>Thu nhập</span></button></li>
+      <li><button type="button" data-go="1"><b>2</b><span>Chi cố định</span></button></li>
+      <li><button type="button" data-go="2"><b>3</b><span>Khoản trả góp</span></button></li>
+    </ol>
+
+    <div class="ob-grid">
+      <form class="panel ob-form" id="obForm" novalidate>
+        <!-- Bước 1 -->
+        <section class="ob-step" data-step="0" aria-labelledby="s0t">
+          <h2 id="s0t">Mỗi tháng bạn nhận được bao nhiêu?</h2>
+          <p class="ob-help">Gộp mọi nguồn đều đặn: tiền bố mẹ gửi, lương part-time, học bổng chia theo tháng. Ước chừng cũng được, chưa có thu nhập đều đặn thì để trống.</p>
+          <label class="big-money">
+            <span class="lbl">Tổng thu nhập mỗi tháng (không bắt buộc)</span>
+            <span class="bm-row"><input id="income" class="num" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="incomeErr"><span class="cur">đ</span></span>
+          </label>
+          <p class="err" id="incomeErr" aria-live="polite"></p>
+          <div class="field">
+            <label class="lbl" for="incomeLabel">Nguồn thu</label>
+            <input class="txt" id="incomeLabel" maxlength="60" autocomplete="off" placeholder="Ví dụ: Bố mẹ gửi + lương part-time">
+            <div class="chips chips-add" id="incomeChips"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="payday">Ngày nhận tiền trong tháng</label>
+            <select class="txt short" id="payday"></select>
+          </div>
+        </section>
+
+        <!-- Bước 2 -->
+        <section class="ob-step" data-step="1" aria-labelledby="s1t" hidden>
+          <h2 id="s1t">Những khoản phải trả mỗi tháng</h2>
+          <p class="ob-help">Tiền phòng, điện nước, gói cước… Các khoản trả góp để ở bước sau.</p>
+          <div class="fixed-cols" aria-hidden="true"><span>Khoản chi</span><span>Số tiền</span><span>Ngày</span></div>
+          <ul class="fixed-list" id="fixedList"></ul>
+          <div class="chips chips-add" id="fixedPresets"></div>
+
+          <div class="ob-split">
+            <div class="field">
+              <label class="lbl" for="living">Chi sinh hoạt mỗi tháng</label>
+              <input class="txt num" id="living" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="livingHint">
+              <p class="hint" id="livingHint">Ăn uống, đi lại, mua sắm lặt vặt. FinGuard chia đều cho từng ngày.</p>
+            </div>
+            <div class="field">
+              <label class="lbl" for="buffer">Mức tối thiểu muốn giữ lại</label>
+              <input class="txt num" id="buffer" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bufferHint">
+              <p class="hint" id="bufferHint">Khi số dư dự báo xuống dưới mức này, FinGuard báo "Cần chú ý".</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bước 3 -->
+        <section class="ob-step" data-step="2" aria-labelledby="s2t" hidden>
+          <h2 id="s2t">Các khoản trả góp đang chạy</h2>
+          <p class="ob-help">Chụp màn hình trang "Khoản trả sau" trong SPayLater, MoMo, Kredivo… rồi thả vào đây. AI đọc giúp, bạn kiểm tra lại từng khoản.</p>
+          <div class="drop" id="debtDrop" tabindex="0" role="button" aria-label="Chọn ảnh các khoản trả góp" aria-describedby="debtDropHint">
+            <span class="drop-ic" id="debtDropIc"></span>
+            <span class="drop-t">Thả ảnh vào đây, dán bằng <kbd>Ctrl</kbd>+<kbd>V</kbd> hoặc <u>chọn ảnh</u></span>
+            <span class="drop-s" id="debtDropHint">Có thể chọn nhiều ảnh. Ảnh được thu nhỏ trước khi gửi.</span>
+          </div>
+          <p class="err" id="debtErr" aria-live="polite"></p>
+          <div class="reading" id="reading" hidden aria-live="polite"></div>
+          <ul class="debt-list" id="debtList"></ul>
+          <button class="btn btn-ghost" type="button" id="addDebt"></button>
+        </section>
+
+        <div class="ob-foot">
+          <button class="btn btn-ghost" type="button" id="backBtn">Quay lại</button>
+          <span class="ob-count" id="obCount"></span>
+          <button class="btn btn-primary btn-lg" type="submit" id="nextBtn">Tiếp tục</button>
+        </div>
+      </form>
+
+      <aside class="panel ob-sum" aria-labelledby="sumTitle">
+        <h2 id="sumTitle">Một tháng của bạn</h2>
+        <dl class="ledger" id="ledger"></dl>
+        <div class="ob-fc" id="obFc" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Điều hướng"></nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cashflow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>
