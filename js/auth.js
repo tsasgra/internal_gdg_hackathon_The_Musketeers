@@ -128,7 +128,7 @@
         await FG.auth.login({ email: f.elements.email.value.trim(), password: f.elements.password.value });
         location.replace('index.html');
       } catch (err) {
-        formErr(f, err.message + ' Kiểm tra lại, hoặc dùng tài khoản demo bên dưới.');
+        formErr(f, err.message + ' Kiểm tra lại, hoặc dùng tài khoản khách bên dưới.');
         f.elements.password.focus();
         f.elements.password.select();
       }
@@ -156,13 +156,55 @@
     });
   });
 
-  const demoBtn = $('demoBtn');
-  demoBtn.addEventListener('click', () =>
-    busy(demoBtn, 'Đang mở tài khoản demo…', async () => {
-      await FG.auth.loginDemo();
-      location.replace('index.html');
+  const guestBtn = $('guestBtn');
+  if (FG.auth.guestOnDevice()) {
+    guestBtn.textContent = 'Mở lại tài khoản khách';
+    $('guestNote').textContent = 'Trình duyệt này đã có tài khoản khách, dữ liệu vẫn còn nguyên. Dữ liệu chỉ lưu ở đây: đổi máy hoặc xóa dữ liệu trình duyệt là mất.';
+  }
+  guestBtn.addEventListener('click', () =>
+    busy(guestBtn, 'Đang mở tài khoản khách…', async () => {
+      const user = await FG.auth.loginGuest();
+      // Lần đầu: vào Thiết lập tài chính; đã dùng trên máy này rồi: vào thẳng Tổng quan
+      location.replace(user.onboarded ? 'index.html' : 'onboarding.html');
     })
   );
+
+  // ---------- Ví dụ số dư 30 ngày tới (khớp kịch bản tài khoản demo) ----------
+  (function forecastDemo() {
+    const START = 3600000, DAILY = 75000, DAYS = 30, VMAX = 5000000;
+    const EVENTS = { 7: -350000, 9: -90000, 12: -1400000, 13: 4000000, 22: -250000 };
+    const LOW = 12, PAY = 13;
+    const pts = [[0, START]];
+    const after = [START];
+    let v = START;
+    for (let d = 1; d <= DAYS; d++) {
+      v -= DAILY;
+      pts.push([d, v]);
+      if (EVENTS[d]) { v += EVENTS[d]; pts.push([d, v]); }
+      after[d] = v;
+    }
+    const px = (d) => (d / DAYS) * 100;
+    // Đáy ở khoảng giữa khung để còn chỗ ghi chú ngay dưới điểm thấp nhất
+    const py = (val) => 6 + (1 - val / VMAX) * 58;
+    const line = pts.map(([d, val], i) => (i ? 'L' : 'M') + (px(d) * 3).toFixed(1) + ' ' + py(val).toFixed(2)).join(' ');
+    $('fcLine').setAttribute('d', line);
+    $('fcArea').setAttribute('d', line + ' L300 100 L0 100 Z');
+    const place = (el, d, val) => { el.style.left = px(d) + '%'; el.style.top = py(val) + '%'; };
+    place($('fcDot'), LOW, after[LOW]);
+    const now = document.querySelector('.fc-now'), low = document.querySelector('.fc-low'), pay = document.querySelector('.fc-pay');
+    place(now, 0, START);
+    place(low, LOW, after[LOW]);
+    place(pay, PAY, after[PAY]);
+    // Ngày tính từ hôm nay để ví dụ luôn hợp lý
+    const day = (n) => { const t = new Date(); t.setDate(t.getDate() + n); return t.getDate() + '/' + (t.getMonth() + 1); };
+    const money = (n) => FG.fmt.num(n);
+    low.firstChild.textContent = day(LOW) + ' còn';
+    low.querySelector('b').textContent = money(after[LOW]) + ' đ';
+    now.querySelector('b').textContent = money(START);
+    pay.textContent = day(PAY) + ' có lương';
+    document.querySelectorAll('.fc-axis span').forEach((s, i) => (s.textContent = day(i * 15)));
+    $('fcDemo').setAttribute('aria-label', `Ví dụ số dư 30 ngày tới: hôm nay ${money(START)} đồng, xuống thấp nhất ${money(after[LOW])} đồng ngày ${day(LOW)} khi tiền phòng và MoMo Trả sau cùng đến hạn, rồi tăng lại khi có lương ngày ${day(PAY)}.`);
+  })();
 
   // ---------- Hoa văn tờ tiền ----------
   FG.onLayout(() => {

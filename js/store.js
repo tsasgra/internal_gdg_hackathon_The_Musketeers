@@ -3,6 +3,7 @@
 //
 // Hợp đồng API cho Backend (đường dẫn tính từ API_BASE_URL):
 //   POST /auth/register | /auth/login | /auth/demo        -> { token, user }
+//   Tài khoản khách không có API: luôn lưu trên trình duyệt đã tạo ra nó (xem FG.auth.loginGuest).
 //   GET  /transactions, POST /transactions, PUT|DELETE /transactions/:id
 //   GET  /categories, POST /categories { type, name, icon, color }, PUT|DELETE /categories/:id
 //        -> danh mục tự tạo; DELETE chỉ ẩn (hidden: true) để giao dịch cũ vẫn giữ tên danh mục
@@ -34,6 +35,7 @@ window.FG = window.FG || {};
     check: (uid) => 'fg_check_' + uid,
     cats: (uid) => 'fg_cats_' + uid,
     demoVersion: 'fg_demo_v',
+    guest: 'fg_guest',
   };
   const DEMO_VERSION = '2';
   const read = (k, d) => {
@@ -46,7 +48,8 @@ window.FG = window.FG || {};
   };
   const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  const mock = () => FG.config.USE_MOCK;
+  // Tài khoản khách luôn đọc/ghi trên máy này, kể cả khi đã nối Backend thật
+  const mock = () => FG.config.USE_MOCK || !!(FG.auth && (FG.auth.currentUser() || {}).guest);
   const uid = () => {
     const u = FG.auth.currentUser();
     if (!u) throw new Error('Bạn chưa đăng nhập.');
@@ -62,7 +65,7 @@ window.FG = window.FG || {};
     return 'plain:' + text;
   }
 
-  const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, opening: u.opening || {}, onboarded: u.onboarded !== false });
+  const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, opening: u.opening || {}, onboarded: u.onboarded !== false, guest: !!u.guest });
   const setSessionUser = (patch) => {
     const s = read(K.session, null);
     if (!s) return;
@@ -139,6 +142,27 @@ window.FG = window.FG || {};
       write(K.session, { token: 'mock-demo', user: publicUser(user) });
       FG.seed.ensureDemo();
       return FG.auth.currentUser();
+    },
+
+    // Tài khoản khách: không cần email, mật khẩu. Mỗi trình duyệt có một tài khoản khách riêng;
+    // đăng xuất rồi bấm lại vẫn mở đúng dữ liệu cũ, nhưng sang máy khác hoặc xóa dữ liệu trình duyệt là không còn.
+    guestOnDevice() {
+      const id = localStorage.getItem(K.guest);
+      return !!id && read(K.users, []).some((u) => u.id === id);
+    },
+
+    async loginGuest() {
+      const users = read(K.users, []);
+      const id = localStorage.getItem(K.guest);
+      let user = id && users.find((u) => u.id === id);
+      if (!user) {
+        user = { id: 'guest-' + newId(), name: 'Khách', email: '', guest: true, opening: {}, onboarded: false, createdAt: new Date().toISOString() };
+        users.push(user);
+        write(K.users, users);
+        localStorage.setItem(K.guest, user.id);
+      }
+      write(K.session, { token: 'local-guest', user: publicUser(user) });
+      return publicUser(user);
     },
 
     logout() {
