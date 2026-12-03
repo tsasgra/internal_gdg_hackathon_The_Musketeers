@@ -44,7 +44,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   // Chỉ xử lý tệp của chính trang web; API và trang khác đi thẳng ra mạng
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
 
   e.respondWith(
     fetch(req)
